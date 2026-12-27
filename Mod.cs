@@ -7,7 +7,7 @@ using HarmonyLib;
 
 namespace XfntyMods
 {
-    public class NeverWait : WayfinderMod
+    public class NoIntro : WayfinderMod
     {
         public override string ID => "xfnty.NoIntro";
         public override string Name => "No Intro";
@@ -17,7 +17,7 @@ namespace XfntyMods
 
         private Harmony _harmony;
 
-        public NeverWait()
+        public NoIntro()
         {
             _harmony = new Harmony(ID);
         }

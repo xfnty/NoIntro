@@ -5,7 +5,7 @@
     <Nullable>disable</Nullable>
     <NeverwayPath>C:\Program Files (x86)\Steam\steamapps\common\Neverway Prologue</NeverwayPath>
     <InstallPath>$(NeverwayPath)\Mods</InstallPath>
-    <AssemblyName>NeverWait</AssemblyName>
+    <AssemblyName>NoIntro</AssemblyName>
     <UseSharedCompilation>false</UseSharedCompilation>
   </PropertyGroup>
 
