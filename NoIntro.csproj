@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <NeverwayPath>C:\Program Files (x86)\Steam\steamapps\common\Neverway Prologue</NeverwayPath>
+    <InstallPath>$(NeverwayPath)\Mods</InstallPath>
+    <AssemblyName>NeverWait</AssemblyName>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+
+  <Target Name="Install" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(InstallPath)" />
+  </Target>
+
+  <Target Name="dnSpyHelp" AfterTargets="Build">
+    <Message Text='====== dnSpy Settings ======' Importance="high" />
+    <Message Text='--- Executable ---' Importance="high" />
+    <Message Text='$(NeverwayPath)\ModdedCoreFiles\Neverway.dll' Importance="high" />
+    <Message Text='--- Environment (Add Many) ---' Importance="high" />
+    <Message Text='DOTNET_ROOT="$(NeverwayPath)\Wayfinder";DOTNET_STARTUP_HOOKS="$(NeverwayPath)\Wayfinder\Wayfinder.Patcher.dll"' Importance="high" />
+    <Message Text='--- Host arguments ---' Importance="high" />
+    <Message Text='exec --runtimeConfig "$(NeverwayPath)\ModdedCoreFiles\Neverway.runtimeconfig.json" --depsfile "$(NeverwayPath)\ModdedCoreFiles\Neverway.deps.json" --additionalProbingPath "$(NeverwayPath)\ModdedCoreFiles"' Importance="high" />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(NeverwayPath)\Wayfinder\0Harmony.dll</HintPath>
+    </Reference>
+
+    <Reference Include="Wayfinder.Core">
+      <HintPath>$(NeverwayPath)\Wayfinder\Wayfinder.Core.dll</HintPath>
+    </Reference>
+
+    <Reference Include="Wayfinder.Patcher">
+      <HintPath>$(NeverwayPath)\Wayfinder\Wayfinder.Patcher.dll</HintPath>
+    </Reference>
+
+    <Reference Include="Murder">
+      <HintPath>$(NeverwayPath)\ModdedCoreFiles\Murder.dll</HintPath>
+    </Reference>
+
+    <Reference Include="RoadGameAssembly">
+      <HintPath>$(NeverwayPath)\ModdedCoreFiles\Neverway.dll</HintPath>
+    </Reference>
+
+    <Reference Include="Microsoft">
+      <HintPath>$(NeverwayPath)\ModdedCoreFiles\FNA.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>
